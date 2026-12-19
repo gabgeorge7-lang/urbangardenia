@@ -561,7 +561,7 @@
   function openCheckout() {
     if (cart.length === 0) return;
     hidePhotoPopup();
-    lastModalFocus = document.activeElement;
+    lastModalFocus = el.cartOpen instanceof HTMLElement ? el.cartOpen : document.activeElement;
     closeCart();
     fillCheckoutSummary();
     el.checkoutError.hidden = true;

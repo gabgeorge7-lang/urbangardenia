@@ -899,6 +899,13 @@ body.is-dragging-product .drag-cart::before {
 .panggung-card {
   color: var(--font-ink);
 }
+#katalog {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(198, 243, 92, 0.18), transparent 34%),
+    linear-gradient(180deg, #fffdf8, #f2efe3);
+  border-radius: 32px;
+  box-shadow: 0 30px 80px rgba(6, 21, 15, 0.18);
+}
 #katalog .section-head h2 {
   color: var(--font-ink);
 }
@@ -934,6 +941,17 @@ body.is-dragging-product .drag-cart::before {
 #katalog .filter.is-active,
 #katalog .filter:hover {
   color: var(--font-ink);
+}
+#katalog .filter {
+  border-color: rgba(16, 36, 26, 0.18);
+  background: rgba(16, 36, 26, 0.035);
+}
+#katalog .filter:hover {
+  background: rgba(16, 36, 26, 0.07);
+}
+#katalog .filter.is-active {
+  border-color: var(--bg-lime);
+  background: var(--bg-lime);
 }
 
 /* Panel keranjang/checkout */
