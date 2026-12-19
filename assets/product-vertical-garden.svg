@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Vertical Garden Kit</title>
+  <desc id="desc">Kit taman vertikal modular untuk dekorasi dinding.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dce1e3"/>
+      <stop offset="1" stop-color="#aeb9bd"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="468" cy="120" r="150" fill="#ffffff" opacity="0.18"/>
+  <circle cx="96" cy="510" r="120" fill="#ffffff" opacity="0.12"/>
+  <g>
+          <path d="M250 150c44 0 80 36 80 82 0 72-48 126-80 178-32-52-80-106-80-178 0-46 36-82 80-82Z" fill="#263b45"/>
+          <rect x="276" y="390" width="48" height="72" rx="12" fill="#263b45"/>
+          <path d="M220 210c50 30 90 30 140 0" fill="none" stroke="#dce1e3" stroke-width="14" stroke-linecap="round" opacity="0.7"/>
+        </g>
+  <text x="48" y="548" fill="#263b45" font-family="Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="2">URBAN GARDENIA · 06</text>
+</svg>

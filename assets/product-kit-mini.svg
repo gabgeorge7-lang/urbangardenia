@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">Kit Berkebun Mini Apartemen</title>
+  <desc id="desc">Paket pemula untuk ruang sempit, dengan alat dasar, media, dan panduan.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e3e8d9"/>
+      <stop offset="1" stop-color="#b9c8ad"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="468" cy="120" r="150" fill="#ffffff" opacity="0.18"/>
+  <circle cx="96" cy="510" r="120" fill="#ffffff" opacity="0.12"/>
+  <g>
+          <rect x="238" y="190" width="124" height="220" rx="26" fill="#2f4a35" opacity="0.12"/>
+          <path d="M250 350h100" stroke="#2f4a35" stroke-width="26" stroke-linecap="round"/>
+          <rect x="220" y="286" width="160" height="52" rx="18" fill="#2f4a35"/>
+          <circle cx="250" cy="246" r="34" fill="#2f4a35"/>
+          <circle cx="350" cy="446" r="26" fill="#2f4a35" opacity="0.55"/>
+        </g>
+  <text x="48" y="548" fill="#2f4a35" font-family="Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="2">URBAN GARDENIA · 01</text>
+</svg>

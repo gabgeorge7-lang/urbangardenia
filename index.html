@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UrbanGardenia — Taman kecil, ruang hidup</title>
+  <meta name="description" content="Katalog tanaman, pot, media, dan alat berkebun untuk ruang tinggal. Foto produk pilihan, warna, dan perawatan yang jelas. Checkout simulasi; order nyata lewat admin.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#06150f">
+  <meta property="og:title" content="UrbanGardenia — Taman kecil, ruang hidup">
+  <meta property="og:description" content="Tanaman, pot, media, dan perlengkapan berkebun untuk ruang tinggal. Katalog dengan foto produk dan perawatan jujur.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UrbanGardenia">
+  <meta property="og:url" content="https://gabgeorge7-lang.github.io/Unique/">
+  <meta property="og:image" content="https://gabgeorge7-lang.github.io/Unique/assets/products/monstera.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UrbanGardenia — Taman kecil, ruang hidup">
+  <meta name="twitter:description" content="Tanaman, pot, media, dan perlengkapan berkebun untuk ruang tinggal. Katalog dengan foto produk dan perawatan jujur.">
+  <meta name="twitter:image" content="https://gabgeorge7-lang.github.io/Unique/assets/products/monstera.webp">
+  <link rel="canonical" href="https://gabgeorge7-lang.github.io/Unique/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "UrbanGardenia",
+          "url": "https://gabgeorge7-lang.github.io/Unique/",
+          "description": "Katalog tanaman, pot, media, dan perlengkapan berkebun untuk ruang tinggal."
+        },
+        {
+          "@type": "WebSite",
+          "name": "UrbanGardenia",
+          "url": "https://gabgeorge7-lang.github.io/Unique/"
+        }
+      ]
+    }
+  </script>
+</head>
+<body>
+  <div class="living-bg" aria-hidden="true">
+    <div class="bg-photo"></div>
+    <span class="bg-blob bg-blob--one"></span>
+    <span class="bg-blob bg-blob--two"></span>
+    <span class="bg-blob bg-blob--three"></span>
+    <span class="bg-grain"></span>
+  </div>
+  <a class="skip-link" href="#isi">Lewati ke isi</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#atas" aria-label="UrbanGardenia, kembali ke atas">
+        <span class="brand-mark" aria-hidden="true">❧</span>
+        <span>UrbanGardenia</span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+        <a href="#panggung">Panggung</a>
+        <a href="#katalog">Katalog</a>
+        <a href="#perawatan">Perawatan</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="button button-quiet header-catalog-link" href="#katalog">Katalog</a>
+        <a class="button button-primary button-contact" href="https://wa.me/6289622520476" target="_blank" rel="noopener noreferrer">Hubungi Kami</a>
+        <a class="wa-icon" href="https://wa.me/6289622520476" target="_blank" rel="noopener noreferrer" aria-label="Hubungi UrbanGardenia di WhatsApp" title="Hubungi Kami">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.2L3 20l1.2-4.6A8.5 8.5 0 1 1 21 11.5Z"></path>
+            <path d="M8.5 10.5h7M8.5 14h4"></path>
+          </svg>
+        </a>
+        <button class="cart-button" id="cartOpen" type="button" aria-controls="cartDrawer" aria-label="Keranjang">
+          <span class="cart-label">Keranjang</span>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="sr-only">Buka menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <a class="floating-contact" href="https://wa.me/6289622520476" target="_blank" rel="noopener noreferrer" aria-label="Hubungi UrbanGardenia di WhatsApp">
+    <span aria-hidden="true">💬</span>
+    Hubungi Kami
+  </a>
+
+  <button class="drag-cart" id="dragCart" type="button" aria-label="Keranjang, 0 item">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 5h2l2.2 9.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20 8H6"></path>
+      <circle cx="9.5" cy="19" r="1.6"></circle>
+      <circle cx="17.5" cy="19" r="1.6"></circle>
+    </svg>
+    <span class="drag-cart-count" id="dragCartCount" aria-live="polite">0</span>
+  </button>
+
+  <main id="isi">
+    <section class="hero" id="atas">
+      <div class="hero-copy">
+        <p class="eyebrow">Berkebun untuk ruang tinggal</p>
+        <h1>Taman kecil,<br><span>ruang hidup.</span></h1>
+        <p class="hero-lede">Pilih tanaman, pot, dan perlengkapan yang cocok dengan ruang dan kebiasaan Anda. Foto nyata, catatan perawatan, dan langkah belinya jelas — dari kost sampai rumah.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#katalog">Lihat katalog</a>
+          <a class="button button-ghost" href="#panggung">Cek panggung</a>
+        </div>
+        <div class="hero-cutoff" id="heroCutoff">
+          <span class="cutoff-dot" aria-hidden="true"></span>
+          <span>Batas konfirmasi <strong>19.50 WIB</strong></span>
+          <span class="hero-cutoff-status" id="heroCutoffStatus">Menghitung...</span>
+        </div>
+        <ul class="hero-meta">
+          <li>12 pilihan</li>
+          <li>Kost · Apartemen · Rumah</li>
+          <li>Checkout simulasi</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-stack">
+          <article class="hero-card hero-card-back" data-product-id="sukulen-set">
+            <img src="assets/products/sukulen-set.webp" alt="Tanaman sukulen dalam pot" width="800" height="1200" loading="lazy">
+            <span class="hero-card-tag">Perawatan rendah</span>
+          </article>
+          <article class="hero-card hero-card-main" data-product-id="monstera">
+            <img src="assets/products/monstera.webp" alt="Tanaman monstera dalam pot" width="829" height="1200">
+            <div class="hero-card-body">
+              <span class="eyebrow dark">Pilihan awal</span>
+              <h2>Monstera<br><span>di ruang tamu.</span></h2>
+              <p>Cahaya tidak langsung, drainase baik, dan satu pot yang membuat ruang lebih hidup.</p>
+              <a class="text-link" href="#katalog">Lihat monstera <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="hero-card hero-card-front" data-product-id="pot-self-watering">
+            <img src="assets/products/pot-self-watering.webp" alt="Pot self-watering untuk tanaman hias" width="1200" height="800" loading="lazy">
+            <span class="hero-card-tag">Cocok untuk lupa air</span>
+          </article>
+        </div>
+        <div class="hero-badge">
+          <span>12</span>
+          <small>produk<br>untuk ruang kecil</small>
+        </div>
+        <div class="hero-float">
+          <span class="float-label">Catatan</span>
+          <strong>Sukulen bukan untuk ruang minim cahaya.</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Poin katalog">
+      <div class="marquee-track">
+        <span>Tanaman &nbsp;·&nbsp; Pot &amp; media &nbsp;·&nbsp; Perkakas &nbsp;·&nbsp; Aksesoris</span>
+        <span>Foto nyata &nbsp;·&nbsp; Perawatan dijelaskan &nbsp;·&nbsp; Checkout simulasi &nbsp;·&nbsp; Order lewat admin</span>
+      </div>
+    </div>
+
+    <section class="panggung" id="panggung" aria-labelledby="panggungTitle">
+      <div class="panggung-sticky">
+        <video id="sceneVideo" class="panggung-video" muted playsinline preload="auto" poster="assets/products/monstera.webp">
+          <source src="assets/scene.mp4?v=2">
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261106_025717_906b686d-9a9a-4dea-bab4-ae2454f8390e.mp4">
+        </video>
+        <div class="panggung-shade"></div>
+
+        <div class="panggung-copy" id="panggungCopy">
+          <p class="eyebrow light">Panggung</p>
+          <h2 id="panggungTitle">Taman kecil,<br><span>ruang hidup.</span></h2>
+          <p id="panggungText" class="panggung-text">Skrol untuk menggeser video. Satu ruang, satu kebiasaan, dan tanaman yang benar-benar cocok.</p>
+          <div class="panggung-meta">
+            <span>Scroll untuk menjelajahi</span>
+            <span id="panggungPercent">0%</span>
+            <span>12 produk</span>
+          </div>
+        </div>
+
+        <div class="panggung-cards" aria-hidden="true">
+          <article class="panggung-card panggung-card-a" data-product-id="monstera">
+            <img src="assets/products/monstera.webp" alt="" width="829" height="1200">
+            <span>Monstera</span>
+          </article>
+          <article class="panggung-card panggung-card-b" data-product-id="sukulen-set">
+            <img src="assets/products/sukulen-set.webp" alt="" width="1200" height="757">
+            <span>Sukulen</span>
+          </article>
+          <article class="panggung-card panggung-card-c" data-product-id="vertical-garden">
+            <img src="assets/products/vertical-garden.webp" alt="" width="1200" height="800">
+            <span>Vertical garden</span>
+          </article>
+        </div>
+
+        <div class="panggung-progress" aria-hidden="true"><span id="panggungProgress"></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="katalog">
+      <div class="section-head">
+        <p class="kicker">Katalog</p>
+        <h2>Pilih sesuai <span>ruang</span> dan kebiasaan.</h2>
+        <p class="section-sub">Tambah ke keranjang, lihat ringkasan, lalu kirim ke admin untuk konfirmasi. Checkout tetap simulasi: tidak ada pembayaran atau order server. Setiap produk memakai foto dan data yang sama; stok dan ongkir belum ditampilkan.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="categoryFilters" role="group" aria-label="Filter kategori">
+          <button class="filter is-active" type="button" data-filter="Semua">Semua</button>
+          <button class="filter" type="button" data-filter="Perkakas">Perkakas</button>
+          <button class="filter" type="button" data-filter="Tanaman">Tanaman</button>
+          <button class="filter" type="button" data-filter="Pot &amp; Media">Pot &amp; Media</button>
+          <button class="filter" type="button" data-filter="Aksesoris">Aksesoris</button>
+        </div>
+        <div class="toolbar-right">
+          <label class="search-label" for="searchInput">Cari produk</label>
+          <input id="searchInput" type="search" placeholder="cara, tanaman, pot..." autocomplete="off">
+          <label class="sort-label" for="sortSelect">Urutkan</label>
+          <select id="sortSelect">
+            <option value="rekomendasi">Rekomendasi</option>
+            <option value="price-asc">Harga terendah</option>
+            <option value="price-desc">Harga tertinggi</option>
+            <option value="rating">Rating tertinggi</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="drag-hint"><span aria-hidden="true">↗</span> Tarik kartu ke logo keranjang di kanan untuk menambah pesanan. Di ponsel, tekan kartu untuk menambah atau tahan lalu tarik. Atau tekan <strong>Tambah</strong>.</p>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+
+      <div class="order-notes" aria-labelledby="orderNotesTitle">
+        <div>
+          <p class="float-label">Catatan transaksi</p>
+          <h3 id="orderNotesTitle">Checkout ini simulasi.</h3>
+          <p>Tidak ada pembayaran atau order server. Setelah ringkasan, kirim ke admin untuk konfirmasi manual.</p>
+        </div>
+        <ul>
+          <li>
+            <strong>Tanpa pembayaran otomatis</strong>
+            <span>Checkout hanya membuat ringkasan.</span>
+          </li>
+          <li>
+            <strong>Konfirmasi admin</strong>
+            <span>Kirim ringkasan lewat WhatsApp atau team order.</span>
+          </li>
+          <li>
+            <strong>Stok &amp; ongkir</strong>
+            <span>Belum ditampilkan; dikonfirmasi admin.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+
+    <section class="section care" id="perawatan">
+      <div class="section-head">
+        <p class="kicker">Perawatan</p>
+        <h2>Catatan yang <span>jujur</span>.</h2>
+        <p class="section-sub">Panduan singkat untuk pemula. Ini bukan diagnosis atau jaminan hasil; bila masalah tanaman, eskalasi ke penjaga/pedagang atau admin.</p>
+      </div>
+      <div class="care-grid">
+        <article class="care-card">
+          <h3>Sukulen</h3>
+          <p>Cahaya terang tidak langsung dan media yang cepat mengering. Bukan untuk ruang minim cahaya.</p>
+        </article>
+        <article class="care-card">
+          <h3>Monstera</h3>
+          <p>Cahaya tidak langsung dan perhatikan drainase. Jangan jamin tanaman pasti tumbuh atau hidup.</p>
+        </article>
+        <article class="care-card">
+          <h3>Lampu grow</h3>
+          <p>Menambah cahaya, bukan pengganti cahaya alami. Ikuti petunjuk produk dan jangan beri dosis pupuk tanpa data.</p>
+        </article>
+        <article class="care-card">
+          <h3>Penyiram otomatis</h3>
+          <p>Perlu jadwal dan pengecekan; bukan jaminan tanaman tidak mati.</p>
+        </article>
+      </div>
+      <p class="care-note">Untuk pemasangan dinding/vertical garden, gunakan tenaga ahli atau petunjuk produsen. CS tidak memberi instruksi struktural.</p>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faqTitle">
+      <div class="section-head">
+        <p class="kicker">Pertanyaan</p>
+        <h2 id="faqTitle">Sebelum Anda <span>belanja.</span></h2>
+        <p class="section-sub">Jawaban singkat soal checkout simulasi, konfirmasi, dan batas pesanan.</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Apakah checkout ini pesanan yang benar-benar masuk?</summary>
+          <div class="faq-answer"><p>Tidak. Checkout dan ringkasan bersifat simulasi. Tidak ada pembayaran atau order server yang diproses. Setelah ringkasan, kirim ke admin/team order lewat WhatsApp untuk konfirmasi manual.</p></div>
+        </details>
+        <details>
+          <summary>Apakah stok dan ongkir sudah ditampilkan?</summary>
+          <div class="faq-answer"><p>Belum. Katalog ini menampilkan harga contoh dan foto produk; stok, ongkir, dan ketersediaan akhir dikonfirmasi admin.</p></div>
+        </details>
+        <details>
+          <summary>Apa maksud batas 19.50 WIB?</summary>
+          <div class="faq-answer"><p>Itu batas konfirmasi pesanan, bukan otomatis memblokir checkout. Jam mengikuti device Anda. Lewat batas itu, konfirmasi tetap bisa dikirim manual ke admin.</p></div>
+        </details>
+        <details>
+          <summary>Bagaimana cara mengonfirmasi pesanan?</summary>
+          <div class="faq-answer"><p>Tambah produk, buka keranjang, lalui checkout simulasi, lalu kirim ringkasan ke admin lewat WhatsApp. Admin akan memeriksa dan memberi konfirmasi.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section contact" id="kontak">
+      <div class="contact-inner">
+        <div>
+          <p class="kicker">Kontak</p>
+          <h2>Pertanyaan soal <span>ruang</span> atau perawatan?</h2>
+          <p class="section-sub">Kirim konteks: tempat tinggal, cahaya, kebiasaan air, dan produk yang Anda pertimbangkan. Untuk pesanan, gunakan keranjang lalu handoff admin.</p>
+          <div class="contact-cutoff">
+            <div>
+              <span class="float-label">Batas konfirmasi</span>
+              <strong>19.50 WIB</strong>
+            </div>
+            <p id="cutoffStatus">Menggunakan jam device Anda.</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <p class="float-label">Hubungi cepat</p>
+          <strong>WhatsApp atau keranjang?</strong>
+          <p>Untuk pertanyaan, hubungi admin langsung. Untuk pesanan, buka keranjang dan lihat ringkasan simulasi.</p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="https://wa.me/6289622520476" target="_blank" rel="noopener noreferrer">Hubungi WhatsApp</a>
+            <button class="button button-ghost" id="contactCart" type="button">Buka keranjang</button>
+          </div>
+          <p class="micro">Checkout tetap simulasi; tidak ada pembayaran yang diproses otomatis. Batas konfirmasi 19.50 WIB mengikuti jam device.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>UrbanGardenia</strong>
+        <p>Contoh katalog dan checkout simulasi. Bukan toko dengan transaksi live. Foto produk: Pexels. Latar: Pexels (Codioful).</p>
+      </div>
+      <div class="footer-links">
+        <a href="#katalog">Katalog</a>
+        <a href="#perawatan">Perawatan</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://wa.me/6289622520476" target="_blank" rel="noopener noreferrer">Hubungi Kami</a>
+      </div>
+      <p class="footer-note">Data produk contoh · Dibuat untuk demonstrasi.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="cartTitle">Keranjang</h2>
+      <button class="icon-button" id="cartClose" type="button" aria-label="Tutup keranjang">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <p class="empty-state" id="cartEmpty">Keranjang masih kosong.</p>
+    <div class="cart-foot">
+      <div class="sum-row"><span>Subtotal</span><strong id="cartSubtotal">Rp0</strong></div>
+      <p class="micro">Ongkir dan metode bayar resmi dikonfirmasi admin. Checkout ini simulasi.</p>
+      <button class="button button-primary" id="checkoutBtn" type="button" disabled>Lanjut checkout simulasi</button>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-head">
+        <h2 id="checkoutTitle">Checkout simulasi</h2>
+        <button class="icon-button" id="checkoutClose" type="button" aria-label="Tutup checkout">×</button>
+      </div>
+
+      <div id="checkoutFormView">
+        <form id="checkoutForm" novalidate>
+          <div class="form-grid">
+            <label>Nama <input id="customerName" name="name" autocomplete="name" required></label>
+            <label>Nomor telepon <input id="customerPhone" name="phone" autocomplete="tel" inputmode="tel" required></label>
+          </div>
+          <label>Alamat lengkap <textarea id="customerAddress" name="address" autocomplete="street-address" rows="3" required></textarea></label>
+          <label>Metode bayar
+            <select id="paymentMethod" name="payment">
+              <option>Transfer bank</option>
+              <option>QRIS/e-wallet</option>
+              <option>COD</option>
+            </select>
+          </label>
+          <label>Catatan opsional <textarea id="customerNote" name="note" rows="2"></textarea></label>
+          <div id="checkoutSummary" class="order-summary"></div>
+          <p class="cutoff-notice" id="checkoutCutoff" hidden></p>
+          <p class="form-error" id="checkoutError" role="alert" hidden></p>
+          <button class="button button-primary" type="submit">Lihat ringkasan</button>
+        </form>
+      </div>
+
+      <div id="checkoutReview" hidden>
+        <h3>Ringkasan pesanan</h3>
+        <div id="reviewSummary" class="order-summary"></div>
+        <p class="cutoff-notice" id="checkoutReviewCutoff" hidden></p>
+        <div class="review-actions">
+          <button class="button button-quiet" id="copySummary" type="button">Salin ringkasan</button>
+          <a class="button button-primary" id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer">Buka WhatsApp admin</a>
+        </div>
+        <p class="micro">Checkout simulasi: tidak ada pembayaran atau order yang diproses otomatis. Kirim ringkasan ke admin/team order untuk konfirmasi.</p>
+        <button class="button button-ghost" id="continueShopping" type="button">Lanjut belanja</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="photo-popup" id="photoPopup" aria-hidden="true">
+    <img id="popupImage" src="" alt="">
+    <div class="photo-popup-body">
+      <span class="photo-popup-kicker">Pratinjau</span>
+      <strong id="popupName">Produk</strong>
+      <strong class="photo-popup-price" id="popupPrice">Rp0</strong>
+      <p id="popupSummary"></p>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="app.js?v=13"></script>
+  <script src="motion.js?v=5"></script>
+  <script>
+    document.title = "UrbanGardenia — Taman kecil, ruang hidup";
+  </script>
+</body>
+</html>

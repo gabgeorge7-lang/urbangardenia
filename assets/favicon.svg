@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UrbanGardenia">
+  <rect width="64" height="64" rx="16" fill="#1f4d36"/>
+  <path d="M15 43c7-19 24-31 42-35-4 25-22 41-42 35Z" fill="#f5f2e9"/>
+  <path d="M21 41c11-11 22-22 34-31" fill="none" stroke="#1f4d36" stroke-width="4" stroke-linecap="round"/>
+</svg>

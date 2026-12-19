@@ -1,0 +1,971 @@
+/* ==========================================================================
+   UrbanGardenia — living gradient theme
+   Latar bergerak, gradasi warna, dan pemadatan tata letak.
+   ========================================================================== */
+
+:root {
+  --bg-deep: #06150f;
+  --bg-ink: #081b12;
+  --bg-emerald: #0d3b2b;
+  --bg-lime: #c8ff4d;
+  --bg-teal: #63e6c8;
+  --bg-coral: #ff7a59;
+  --bg-gold: #ffd166;
+  --panel: rgba(255, 253, 248, 0.06);
+  --panel-strong: rgba(255, 253, 248, 0.1);
+}
+
+html {
+  background: var(--bg-deep);
+  overflow-x: hidden;
+}
+
+body {
+  background: transparent;
+  color: var(--cream);
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Latar hidup: foto gradasi + blob lembut + grain
+   -------------------------------------------------------------------------- */
+
+.living-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(125deg, #06150f 0%, #0b2a1e 32%, #0d3b2b 55%, #08211a 78%, #06150f 100%);
+  background-size: 300% 300%;
+  animation: bgHue 28s ease-in-out infinite alternate;
+}
+
+.bg-photo {
+  position: absolute;
+  inset: -8%;
+  background: url("assets/background.jpg") center / cover no-repeat;
+  opacity: 0.24;
+  filter: saturate(1.15) brightness(0.72) contrast(1.05);
+  animation: bgDrift 38s ease-in-out infinite alternate;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.bg-blob--one {
+  width: 44vw;
+  height: 44vw;
+  left: -12vw;
+  top: -14vw;
+  background: radial-gradient(circle, #c8ff4d 0%, #2f6b45 48%, transparent 70%);
+  animation: blobA 22s ease-in-out infinite alternate;
+}
+
+.bg-blob--two {
+  width: 38vw;
+  height: 38vw;
+  right: -10vw;
+  top: 18vh;
+  background: radial-gradient(circle, #63e6c8 0%, #1d5b52 45%, transparent 70%);
+  animation: blobB 26s ease-in-out infinite alternate;
+}
+
+.bg-blob--three {
+  width: 42vw;
+  height: 42vw;
+  left: 28vw;
+  bottom: -22vw;
+  opacity: 0.3;
+  background: radial-gradient(circle, #ff7a59 0%, #7a3b42 45%, transparent 70%);
+  animation: blobC 30s ease-in-out infinite alternate;
+}
+
+.bg-grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 0.5px, transparent 0.6px);
+  background-size: 4px 4px;
+  opacity: 0.07;
+}
+
+.living-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 21, 15, 0.55), rgba(6, 21, 15, 0.12) 32%, rgba(6, 21, 15, 0.78));
+}
+
+@keyframes bgHue {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes bgDrift {
+  from { transform: scale(1.04) translate3d(-1%, -1%, 0); }
+  to { transform: scale(1.12) translate3d(2%, 2%, 0); }
+}
+
+@keyframes blobA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4vw, 3vh, 0) scale(1.12); }
+}
+
+@keyframes blobB {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(-5vw, 4vh, 0) scale(1.14); }
+}
+
+@keyframes blobC {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(3vw, -4vh, 0) scale(1.1); }
+}
+
+/* --------------------------------------------------------------------------
+   Header gelas hijau
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  background: rgba(6, 21, 15, 0.86);
+  border-bottom-color: rgba(200, 255, 77, 0.18);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: rgba(200, 255, 77, 0.28);
+  background: rgba(6, 21, 15, 0.94);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.site-header .brand,
+.site-header .site-nav a,
+.site-header .button-quiet,
+.site-header .cart-button,
+.site-header .wa-icon {
+  color: var(--cream);
+}
+
+.site-header .button-quiet,
+.site-header .cart-button {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.site-header .cart-count {
+  background: var(--bg-lime);
+  color: var(--bg-deep);
+}
+
+.site-header .site-nav a::after {
+  background: var(--bg-lime);
+}
+
+.site-header .button-contact {
+  background: linear-gradient(135deg, var(--bg-lime), #8ef0a8);
+  color: var(--bg-deep);
+  border-color: transparent;
+}
+
+.site-header .button-contact:hover {
+  background: linear-gradient(135deg, #d6ff73, #a4f7bf);
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.hero {
+  background:
+    radial-gradient(circle at 84% 16%, rgba(200, 255, 77, 0.2), transparent 32%),
+    radial-gradient(circle at 8% 88%, rgba(99, 230, 200, 0.16), transparent 34%),
+    linear-gradient(135deg, #06150f 0%, #0b2a1e 55%, #10241a 100%);
+  color: var(--cream);
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -18vw;
+  bottom: -28vw;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 255, 77, 0.18), transparent 68%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.hero-copy h1 span {
+  color: var(--bg-lime);
+  background: linear-gradient(90deg, var(--bg-lime), #b7f7c8 55%, var(--bg-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-lede,
+.hero-meta {
+  color: rgba(245, 242, 233, 0.82);
+}
+
+.hero-cutoff {
+  background: rgba(255, 253, 248, 0.08);
+  border-color: rgba(245, 242, 233, 0.18);
+  color: rgba(245, 242, 233, 0.9);
+}
+
+.hero-cutoff-status,
+.cutoff-dot {
+  color: var(--bg-lime);
+}
+
+.cutoff-dot {
+  background: var(--bg-lime);
+  box-shadow: 0 0 18px rgba(200, 255, 77, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   Section umum + katalog
+   -------------------------------------------------------------------------- */
+
+.section {
+  padding: 64px 24px;
+  background: transparent;
+}
+
+.section .section-head {
+  margin-bottom: 24px;
+}
+
+.section .section-head h2 {
+  color: var(--cream);
+  font-size: clamp(36px, 4.6vw, 64px);
+}
+
+.section .section-head h2 span {
+  color: var(--bg-lime);
+  background: linear-gradient(90deg, var(--bg-lime), #9be8c8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section .section-head::after {
+  content: "";
+  display: block;
+  width: 92px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bg-lime), var(--bg-teal));
+}
+
+.section .section-sub {
+  color: rgba(245, 242, 233, 0.78);
+}
+
+.section .kicker {
+  color: var(--bg-lime);
+}
+
+.section .result-count {
+  color: rgba(245, 242, 233, 0.75);
+}
+
+.section .filter {
+  color: rgba(245, 242, 233, 0.86);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.section .filter:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.section .filter.is-active {
+  border-color: var(--bg-lime);
+  background: var(--bg-lime);
+  color: var(--bg-deep);
+}
+
+.section #searchInput,
+.section #sortSelect {
+  background: rgba(255, 253, 248, 0.96);
+  color: var(--ink);
+}
+
+.section .empty-state {
+  color: rgba(245, 242, 233, 0.82);
+}
+
+/* --------------------------------------------------------------------------
+   Katalog: grid lebih padat dan kartu lebih kecil
+   -------------------------------------------------------------------------- */
+
+.product-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background: linear-gradient(180deg, #fffdf8, #f2efe3);
+  border-color: rgba(200, 255, 77, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200, 255, 77, 0.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(200, 255, 77, 0.35);
+}
+
+.product-body {
+  padding: 16px;
+}
+
+.product-top {
+  margin-bottom: 8px;
+}
+
+.product-body h3 {
+  margin-bottom: 6px;
+  font-size: clamp(24px, 1.8vw, 30px);
+}
+
+.product-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.product-meta {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.product-bottom {
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.price {
+  font-size: 19px;
+}
+
+@media (max-width: 1180px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-body {
+    padding: 14px;
+  }
+
+  .product-body h3 {
+    font-size: 24px;
+  }
+
+  .product-summary {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .product-grid {
+    gap: 10px;
+  }
+
+  .product-summary {
+    font-size: 14px;
+  }
+
+  .product-meta {
+    font-size: 13px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Perawatan
+   -------------------------------------------------------------------------- */
+
+.care {
+  padding: 64px 24px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(200, 255, 77, 0.14), transparent 30%),
+    linear-gradient(135deg, #081b12 0%, #0d2b20 60%, #06150f 100%);
+}
+
+.care-grid {
+  gap: 14px;
+}
+
+.care-card {
+  padding: 22px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 253, 248, 0.06);
+}
+
+.care-card h3 {
+  color: var(--cream);
+  font-size: 28px;
+}
+
+.care-card p {
+  color: rgba(245, 242, 233, 0.82);
+  font-size: 15px;
+}
+
+.care-note {
+  color: rgba(245, 242, 233, 0.8);
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Kontak
+   -------------------------------------------------------------------------- */
+
+.contact {
+  padding: 64px 24px;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 122, 89, 0.16), transparent 32%),
+    linear-gradient(135deg, #081b12 0%, #0d2b20 55%, #122a1b 100%);
+}
+
+.contact-card {
+  border-color: rgba(200, 255, 77, 0.38);
+  background:
+    linear-gradient(145deg, rgba(200, 255, 77, 0.18), rgba(99, 230, 200, 0.08)),
+    rgba(255, 253, 248, 0.06);
+}
+
+.contact-card strong,
+.contact-card p {
+  color: var(--cream);
+}
+
+.contact-card p {
+  color: rgba(245, 242, 233, 0.9);
+}
+
+.contact-cutoff p {
+  color: rgba(245, 242, 233, 0.86);
+}
+
+.contact .micro {
+  color: rgba(245, 242, 233, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   Tombol dan footer
+   -------------------------------------------------------------------------- */
+
+.button-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--bg-lime), #8ef0a8);
+  color: var(--bg-deep);
+  box-shadow: 0 12px 30px rgba(200, 255, 77, 0.22);
+}
+
+.button-primary:hover {
+  background: linear-gradient(135deg, #d6ff73, #a4f7bf);
+  box-shadow: 0 16px 36px rgba(200, 255, 77, 0.3);
+}
+
+.hero .button-ghost,
+.care .button-ghost,
+.contact .button-ghost,
+.stage-section .button-ghost {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--cream);
+}
+
+.hero .button-ghost:hover,
+.care .button-ghost:hover,
+.contact .button-ghost:hover,
+.stage-section .button-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.stage-section {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(200, 255, 77, 0.16), transparent 28%),
+    radial-gradient(circle at 82% 82%, rgba(99, 230, 200, 0.16), transparent 30%),
+    linear-gradient(135deg, #081b12 0%, #0d2b20 60%, #06150f 100%);
+}
+
+.stage-section h2 span {
+  color: var(--bg-lime);
+}
+
+.site-footer {
+  border-top: 1px solid rgba(200, 255, 77, 0.25);
+  background: linear-gradient(180deg, #081b12 0%, #04100b 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Pemadatan panggung, panggung produk, dan hero mobile
+   -------------------------------------------------------------------------- */
+
+.panggung {
+  height: 150vh;
+}
+
+.stage-section {
+  padding: 64px 0 72px;
+}
+
+.stage {
+  min-height: 520px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 32px 20px 64px;
+  }
+
+  .hero-stack,
+  .hero-visual {
+    height: 820px;
+    min-height: 820px;
+  }
+
+  .hero-card-main img {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero {
+    padding: 24px 16px 48px;
+  }
+
+  .hero-stack,
+  .hero-visual {
+    height: 680px;
+    min-height: 680px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tarik kartu ke logo keranjang
+   -------------------------------------------------------------------------- */
+
+.drag-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 14px;
+  color: rgba(245, 242, 233, 0.76);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.drag-hint span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: 50%;
+  background: rgba(200, 255, 77, 0.14);
+  color: var(--bg-lime);
+  font-size: 14px;
+}
+
+.drag-hint strong {
+  color: var(--cream);
+}
+
+.product-card {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.product-media img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+.product-card.is-dragging {
+  opacity: 0.55;
+  filter: saturate(0.8);
+  touch-action: none;
+}
+
+.product-card.is-drop-target {
+  outline: 2px dashed var(--bg-lime);
+  outline-offset: 4px;
+}
+
+body.is-dragging-product {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  margin: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(2deg) scale(1.04);
+  transform-origin: center;
+  border: 1px solid rgba(200, 255, 77, 0.55);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  background: var(--paper);
+}
+
+.drag-ghost .product-body {
+  padding: 16px;
+}
+
+.drag-cart {
+  position: fixed;
+  top: 50%;
+  right: 22px;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 1px solid rgba(200, 255, 77, 0.5);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(8, 27, 18, 0.96), rgba(13, 59, 43, 0.94));
+  color: var(--cream);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(200, 255, 77, 0.08);
+  transform: translateY(-50%);
+  cursor: grab;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.drag-cart svg {
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+}
+
+.drag-cart::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px dashed rgba(200, 255, 77, 0.55);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.drag-cart::after {
+  content: "Tarik ke sini";
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(6, 21, 15, 0.92);
+  border: 1px solid rgba(200, 255, 77, 0.22);
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.drag-cart:hover,
+.drag-cart:focus-visible {
+  transform: translateY(-50%) scale(1.06);
+  border-color: var(--bg-lime);
+  outline: none;
+}
+
+.drag-cart:hover::before,
+.drag-cart:focus-visible::before,
+.drag-cart.is-over::before,
+body.is-dragging-product .drag-cart::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: cartRing 1.8s linear infinite;
+}
+
+.drag-cart:hover::after,
+.drag-cart:focus-visible::after {
+  opacity: 1;
+}
+
+.drag-cart.is-over {
+  border-color: var(--bg-lime);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 8px rgba(200, 255, 77, 0.16);
+  animation: cartPulse 520ms ease-in-out infinite;
+}
+
+.drag-cart-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border: 2px solid #06150f;
+  border-radius: 999px;
+  background: var(--bg-lime);
+  color: var(--bg-deep);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@keyframes cartPulse {
+  0%, 100% { box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(200, 255, 77, 0.08); }
+  50% { box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 0 12px rgba(200, 255, 77, 0.18); }
+}
+
+@keyframes cartRing {
+  0% { box-shadow: 0 0 0 0 rgba(200, 255, 77, 0.4); }
+  100% { box-shadow: 0 0 0 16px rgba(200, 255, 77, 0); }
+}
+
+@media (max-width: 700px) {
+  .drag-cart {
+    top: auto;
+    right: 12px;
+    bottom: 104px;
+    width: 64px;
+    height: 64px;
+    transform: none;
+  }
+
+  .drag-cart:hover,
+  .drag-cart:focus-visible {
+    transform: scale(1.06);
+  }
+
+  .drag-cart::after {
+    display: none;
+  }
+
+  .drag-hint {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drag-cart.is-over {
+    animation: none;
+  }
+
+  .living-bg,
+  .bg-photo,
+  .bg-blob,
+  .bg-grain,
+  .hero::before {
+    animation: none !important;
+  }
+
+  .bg-photo {
+    transform: none;
+  }
+}
+
+/* ===== Warna font: putih/krem -> warna terbaca ===== */
+:root {
+  --font-bright: #d9ff8a;
+  --font-soft: #b9e8d8;
+  --font-muted: #93b8a8;
+  --font-ink: #0b2a1e;
+  --font-ink2: #2f4a3a;
+  --font-muted-dark: #4b6152;
+  --font-moss: #2f5d43;
+}
+
+/* Header dan bagian gelap */
+.site-header {
+  color: var(--font-soft);
+}
+.site-header .brand,
+.site-header .site-nav a,
+.site-header .button-quiet,
+.site-header .cart-button,
+.site-header .wa-icon {
+  color: var(--font-bright);
+}
+
+.hero {
+  color: var(--font-bright);
+}
+.hero-lede,
+.hero-meta,
+.hero-cutoff {
+  color: var(--font-soft);
+}
+.hero .button-ghost,
+.care .button-ghost,
+.contact .button-ghost {
+  color: var(--font-bright);
+}
+
+.panggung-copy {
+  color: var(--font-bright);
+}
+.panggung-text,
+.panggung-meta {
+  color: var(--font-soft);
+}
+
+.care,
+.contact {
+  color: var(--font-bright);
+}
+.care .section-head h2,
+.contact .section-head h2 {
+  color: var(--font-bright);
+}
+.care .section-sub,
+.contact .section-sub {
+  color: var(--font-soft);
+}
+.care-card h3 {
+  color: var(--font-bright);
+}
+.care-card p,
+.care-note {
+  color: var(--font-soft);
+}
+.contact-card strong {
+  color: var(--font-bright);
+}
+.contact-card p {
+  color: var(--font-soft);
+}
+.contact-cutoff p {
+  color: var(--font-soft);
+}
+.contact .micro {
+  color: var(--font-muted);
+}
+
+.site-footer {
+  color: var(--font-soft);
+}
+.footer-inner strong {
+  color: var(--font-bright);
+}
+.footer-links a {
+  color: var(--font-soft);
+}
+
+/* Katalog dan panel putih: teks gelap */
+#katalog,
+.cart-drawer,
+.modal-panel,
+.panggung-card {
+  color: var(--font-ink);
+}
+#katalog .section-head h2 {
+  color: var(--font-ink);
+}
+#katalog .section-head h2 span {
+  background: linear-gradient(90deg, #2f5d43, #2a7f78);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+#katalog .section-sub,
+#katalog .result-count,
+#katalog .drag-hint,
+#katalog .empty-state,
+#katalog .search-label,
+#katalog .sort-label {
+  color: var(--font-muted-dark);
+}
+#katalog .kicker {
+  color: var(--font-moss);
+}
+#katalog .price,
+#katalog .product-card .price {
+  color: var(--font-moss);
+}
+#katalog .product-card {
+  color: var(--font-ink);
+}
+#katalog .drag-hint strong {
+  color: var(--font-ink);
+}
+#katalog .filter,
+#katalog .filter.is-active,
+#katalog .filter:hover {
+  color: var(--font-ink);
+}
+
+/* Panel keranjang/checkout */
+.cart-drawer .empty-state,
+.modal-panel .empty-state {
+  color: var(--font-muted-dark);
+}
+
+/* Elemen gelap lain */
+.photo-popup {
+  color: var(--font-bright);
+}
+.photo-popup-body p {
+  color: var(--font-soft);
+}
+.toast {
+  color: var(--font-bright);
+}
+.drag-cart {
+  color: var(--font-bright);
+}
+.drag-cart::after {
+  color: var(--font-soft);
+}
+
+/* Tombol */
+.button-contact {
+  color: var(--font-ink);
+}
+.wa-icon {
+  color: var(--font-bright);
+}
+.floating-contact {
+  color: var(--font-bright);
+}
