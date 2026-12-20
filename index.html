@@ -228,7 +228,29 @@
       <p class="drag-hint"><span aria-hidden="true">↗</span> Tarik kartu ke logo keranjang di kanan untuk menambah pesanan. Di ponsel, tekan kartu untuk menambah atau tahan lalu tarik. Atau tekan <strong>Tambah</strong>.</p>
       <p class="result-count" id="resultCount" aria-live="polite"></p>
       <div class="product-grid" id="productGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+<p class="empty-state" id="emptyState" hidden>Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+
+      <div class="scene" id="productScene" aria-labelledby="sceneTitle">
+        <div class="scene-head">
+          <div>
+            <p class="float-label">Panggung produk</p>
+            <h3 id="sceneTitle">Satu ruang, <span>banyak pilihan.</span></h3>
+            <p class="scene-sub">Kartu ini ikut filter, pencarian, dan urutan katalog. Geser atau pakai panah untuk melihat semua produk.</p>
+          </div>
+          <div class="scene-controls">
+            <button class="scene-arrow" id="scenePrev" type="button" aria-label="Geser produk ke kiri">←</button>
+            <button class="scene-arrow" id="sceneNext" type="button" aria-label="Geser produk ke kanan">→</button>
+          </div>
+        </div>
+        <div class="scene-viewport" id="sceneViewport" tabindex="0" role="region" aria-label="Kartu produk, gulir horizontal">
+          <div class="scene-track" id="sceneTrack"></div>
+        </div>
+        <div class="scene-foot">
+          <p class="scene-count" id="sceneCount" aria-live="polite">0 produk</p>
+          <p class="scene-hint">Geser tampilan atau pakai panah.</p>
+        </div>
+        <p class="scene-empty" id="sceneEmpty" hidden>Belum ada produk untuk filter ini.</p>
+      </div>
 
       <div class="order-notes" aria-labelledby="orderNotesTitle">
         <div>

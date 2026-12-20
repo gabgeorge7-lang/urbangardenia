@@ -48,9 +48,15 @@
     scrollProgress: document.getElementById("scrollProgress"),
     contactCart: document.getElementById("contactCart"),
     stageCards: document.getElementById("stageCards"),
-    productStage: document.getElementById("productStage"),
-    stageReset: document.getElementById("stageReset"),
-    sceneVideo: document.getElementById("sceneVideo"),
+        productStage: document.getElementById("productStage"),
+        stageReset: document.getElementById("stageReset"),
+        sceneTrack: document.getElementById("sceneTrack"),
+        sceneViewport: document.getElementById("sceneViewport"),
+        scenePrev: document.getElementById("scenePrev"),
+        sceneNext: document.getElementById("sceneNext"),
+        sceneCount: document.getElementById("sceneCount"),
+        sceneEmpty: document.getElementById("sceneEmpty"),
+        sceneVideo: document.getElementById("sceneVideo"),
     panggung: document.getElementById("panggung"),
     panggungCopy: document.getElementById("panggungCopy"),
     panggungText: document.getElementById("panggungText"),
@@ -292,18 +298,19 @@
   }
 
   function renderProducts() {
-    hidePhotoPopup();
-    const list = filteredProducts();
-    el.grid.replaceChildren();
+      hidePhotoPopup();
+      const list = filteredProducts();
+      el.grid.replaceChildren();
+      renderScene();
 
-    if (list.length === 0) {
-      el.empty.hidden = false;
-      el.count.textContent = "0 produk";
-      return;
-    }
+      if (list.length === 0) {
+        el.empty.hidden = false;
+        el.count.textContent = "0 produk";
+        return;
+      }
 
-    el.empty.hidden = true;
-    el.count.textContent = `${list.length} produk`;
+      el.empty.hidden = true;
+      el.count.textContent = `${list.length} produk`;
 
     for (const [index, product] of list.entries()) {
       const card = makeEl("article", "product-card");
@@ -349,12 +356,114 @@
       body.append(bottom);
 
       card.append(body);
-      el.grid.append(card);
-      attachTilt(card, image);
-    }
-  }
+            el.grid.append(card);
+            attachTilt(card, image);
+          }
+        }
 
-  function cartCount() {
+        function sceneCard(product) {
+          const card = makeEl("article", "scene-card");
+          card.dataset.productId = product.id;
+
+          const media = makeEl("div", "scene-media");
+          const image = document.createElement("img");
+          image.src = product.image;
+          image.alt = imageAlt(product);
+          image.width = 1200;
+          image.height = 1200;
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.addEventListener("error", () => media.classList.add("image-missing"));
+          media.append(image);
+
+          const body = makeEl("div", "scene-body");
+          body.append(makeEl("span", "scene-kicker", product.category));
+          body.append(makeEl("h3", "", product.name));
+          body.append(makeEl("strong", "scene-price", formatMoney(product.price)));
+
+          const add = makeEl("button", "button button-small scene-add", "Tambah");
+          add.type = "button";
+          add.dataset.add = product.id;
+          add.setAttribute("aria-label", `Tambah ${product.name} ke keranjang`);
+          body.append(add);
+
+          card.append(media, body);
+          return card;
+        }
+
+        function updateSceneButtons() {
+          if (!el.sceneViewport || !el.sceneTrack) return;
+          const max = el.sceneTrack.scrollWidth - el.sceneViewport.clientWidth;
+          el.scenePrev.disabled = el.sceneViewport.scrollLeft <= 2;
+          el.sceneNext.disabled = el.sceneViewport.scrollLeft >= max - 2;
+        }
+
+        function scrollScene(direction) {
+          if (!el.sceneViewport) return;
+          const amount = Math.max(220, el.sceneViewport.clientWidth * 0.8);
+          el.sceneViewport.scrollBy({
+            left: direction * amount,
+            behavior: prefersReducedMotion ? "auto" : "smooth"
+          });
+        }
+
+        function renderScene() {
+          if (!el.sceneTrack) return;
+          const list = filteredProducts();
+          el.sceneTrack.replaceChildren(...list.map(sceneCard));
+          el.sceneViewport.scrollLeft = 0;
+          el.sceneCount.textContent = list.length ? `${list.length} produk` : "0 produk";
+          if (el.sceneEmpty) el.sceneEmpty.hidden = list.length !== 0;
+          updateSceneButtons();
+        }
+
+        function bindScene() {
+          if (!el.sceneTrack || !el.sceneViewport) return;
+
+          el.sceneTrack.addEventListener("click", (event) => {
+            const button = event.target.closest("[data-add]");
+            if (!button) return;
+            addToCart(button.dataset.add);
+          });
+
+          el.scenePrev.addEventListener("click", () => scrollScene(-1));
+          el.sceneNext.addEventListener("click", () => scrollScene(1));
+
+          el.sceneViewport.addEventListener("scroll", updateSceneButtons, { passive: true });
+          el.sceneViewport.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              scrollScene(-1);
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault();
+              scrollScene(1);
+            }
+          });
+
+          let drag = null;
+          el.sceneViewport.addEventListener("pointerdown", (event) => {
+            if (event.pointerType !== "mouse" || event.button !== 0) return;
+            if (event.target.closest("button, a, input, select, textarea")) return;
+            drag = { startX: event.clientX, startLeft: el.sceneViewport.scrollLeft, moved: false };
+          });
+          el.sceneViewport.addEventListener("pointermove", (event) => {
+            if (!drag) return;
+            const dx = event.clientX - drag.startX;
+            if (!drag.moved && Math.abs(dx) > 4) drag.moved = true;
+            if (!drag.moved) return;
+            event.preventDefault();
+            el.sceneViewport.scrollLeft = drag.startLeft - dx;
+          });
+          const endSceneDrag = () => {
+            drag = null;
+          };
+          el.sceneViewport.addEventListener("pointerup", endSceneDrag);
+          el.sceneViewport.addEventListener("pointercancel", endSceneDrag);
+          window.addEventListener("resize", updateSceneButtons);
+          requestAnimationFrame(updateSceneButtons);
+        }
+
+        function cartCount() {
     return cart.reduce((total, item) => total + item.qty, 0);
   }
 
@@ -1217,7 +1326,8 @@
   }
 
   function bindEvents() {
-    el.grid.addEventListener("click", (event) => {
+      bindScene();
+      el.grid.addEventListener("click", (event) => {
       const button = event.target.closest("[data-add]");
       if (!button) return;
       addToCart(button.dataset.add);
